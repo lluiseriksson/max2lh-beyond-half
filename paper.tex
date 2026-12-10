@@ -58,9 +58,9 @@ and the Edmonds--Blossom Ceiling}}
 \begin{abstract}
 For general strictly quadratic positive-term 2-local qubit Hamiltonians (Max-2-LH)---sums $H = \sum_{e \in E} h_e$ of arbitrary positive semidefinite 2-qubit operators $h_e = \frac{1}{4}(c_{e,0} I + \vec{\sigma}_i^\top M_e \vec{\sigma}_j) \succeq 0$ without 1-local fields---the standing polynomial-time approximation record has remained $\frac{1}{2} = 0.5000$ since Parekh and Thompson (\emph{Quantum} 2023), who proved that $\frac{1}{2}$ is unconditionally optimal for product states. While entangled ratios above $0.61$ have been obtained for uniformly symmetric special cases such as Quantum Max-Cut ($M_e \propto -I_3$) and the EPR Hamiltonian ($M_e \propto \mathrm{diag}(1,-1,1)$), general edge-dependent $M_e$ destroys global $\SO(3)$ twirling symmetry, leaving the SDP cross-covariance $C_e = R_e^\top M_e^{\SDP}$ as an arbitrary non-symmetric $3\times 3$ contraction ($\|C_e\|_{\op}\le 1$), while arbitrary $\SO(3)$ triangle holonomies break QMC triangle frustration.
 
-We shatter the $\frac{1}{2}$ barrier unconditionally for \emph{both} arbitrary-twist rank-1 Bell Hamiltonians and full arbitrary-rank strictly quadratic positive-term Max-2-LH by uniting four new tools:
+We strictly surpass the $\frac{1}{2}$ barrier unconditionally for \emph{both} arbitrary-twist rank-1 Bell Hamiltonians and full arbitrary-rank strictly quadratic positive-term Max-2-LH by uniting four new tools:
 (1) a \emph{monotone Bell spectral layer decomposition} writing every $h_e \succeq 0$ as a nonnegative combination of nested rank-$1,2,3,4$ orthogonal $\SO(3)$-twisted Bell projectors with \emph{simple-graph active support};
-(2) an \emph{exact 1D Schwinger kernel theorem} for arbitrary $3\times 3$ Gaussian contractions $C$, yielding a three-line pointwise AM--GM/Jensen proof of isotropic optimality on the negative cone, an exact closed-form weight-gap bound $W_1(\sigma)-W_2(\sigma) \le \frac{5}{\pi}-\frac{\pi}{2}+\frac{\sqrt{6}}{3888\pi} < \frac{21}{1000}$, exact isotropic optimality $\Phi_{\min}(s)=-M_3(s)$ on the entire entangled regime $s\in[-1,-\frac{1}{3}]$, and a sharp phase transition at $s_* \approx -0.181$ witnessed by $C=\mathrm{diag}(1,-\frac{1}{2},-\frac{1}{2})$ giving $\E[-\hat{u}_1\cdot\hat{u}_2] < -\frac{1}{70} < 0$ at $s=0$;
+(2) an \emph{exact 1D Schwinger kernel theorem} for arbitrary $3\times 3$ Gaussian contractions $C$, yielding a three-line pointwise AM--GM/Jensen proof of isotropic optimality on the negative cone, an exact closed-form weight-gap bound $W_1(\sigma)-W_2(\sigma) \le \frac{5}{\pi}-\frac{\pi}{2}+\frac{\sqrt{6}}{2592\pi} < \frac{211}{10000}$, exact isotropic optimality $\Phi_{\min}(s)=-M_3(s)$ on the entire entangled regime $s\in[-1,-\frac{1}{3}]$, and an explicit non-isotropic counterexample $C=\mathrm{diag}(1,-\frac{1}{2},-\frac{1}{2})$ giving $\E[-\hat{u}_1\cdot\hat{u}_2] < -\frac{1}{70} < 0$ at $s=0$ (numerically locating the breakdown near $s_* \approx -0.181$);
 (3) closed-form primal 2-qubit realizations of the marginal-preserving $\SO(3)$-twisted Bell extremal energy $E^*_{\mathrm{eq}}(c,t)$ in both branches (rank-2 mixed and explicit pure state), a one-line perfect-square global tangent inequality $E^*_{\mathrm{eq}}(c,t) \ge \frac{1+\sqrt{1-c^2}}{4}(1-t)$, and a Fr\'echet unmatched pure-state restoration identity; and
 (4) polynomial-time rounding over both pure Lasserre level~2 and its Padberg--Rao Edmonds--Blossom strengthening (with a self-contained qubit proof).
 
@@ -75,7 +75,7 @@ For \emph{all} arbitrary-rank strictly quadratic positive-term Max-2-LH instance
 \alpha_{\mathrm{L2}}^{\mathrm{all}} &\ge \frac{2923}{5000} = 0.5846 \;\;(\text{pure Lasserre-2, all graphs}), \\
 \alpha_{\mathrm{EB}}^{\mathrm{all}} &\ge \frac{1211}{2000} = 0.6055 \;\;(\text{blossom / bipartite, all graphs}),
 \end{align*}
-beating the standing $\frac{1}{2}$ record by $+0.0846$ to $+0.1142$. Every analytic and finite-matrix core is independently certified by an AST-audited zero-float exact-$\Q/\Q[i]$ verifier ($10$ certificates, $11{,}538$ exact rational intervals/boxes, $14/14$ adversarial tests) and $42$ constructive \texttt{Init}-only Lean~4.36.0 theorems (\texttt{-DwarningAsError=true}, zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}).
+beating the standing $\frac{1}{2}$ record by $+0.0846$ to $+0.1142$. Every analytic and finite-matrix core is independently certified by an AST-audited zero-float exact-$\Q/\Q[i]$ verifier ($10$ certificates, $11{,}583$ exact rational intervals/boxes, $14/14$ adversarial tests) and $42$ constructive \texttt{Init}-only Lean~4.36.0 theorems (\texttt{-DwarningAsError=true}, zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}).
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -88,7 +88,7 @@ h_e = \frac{1}{4}\!\left(c_{e,0} I + \sum_{a,b \in \{1,2,3\}} M_{e,ab}\,\sigma_i
 \end{equation}
 where $\sigma^1 = X$, $\sigma^2 = Y$, $\sigma^3 = Z$ are the Pauli matrices, $c_{e,0} \in \R_{\ge 0}$, and $M_e \in \R^{3\times 3}$. We denote this class by Max-2-LH. It encompasses weighted Quantum Max-Cut ($M_e = -w_e I_3$), the stoquastic EPR Hamiltonian ($M_e = w_e\,\mathrm{diag}(1,-1,1)$), arbitrary $XY$/$XZ$/$YZ$ spin interactions, arbitrary $\SO(3)$-twisted rank-1 Bell Hamiltonians $H = \sum_{e\in E} w_e P(R_e)$, and arbitrary nonnegative mixtures of rank-$1,2,3,4$ strictly quadratic PSD terms on the same graph.
 
-For Max-2-LH, Parekh and Thompson \cite{ParekhThompson2023} established a classical polynomial-time $\frac{1}{2}$-approximation via the level-2 quantum Lasserre SDP and proved that $\frac{1}{2}$ is unconditionally optimal among all product states (already tight on a single singlet edge $K_2$). Subsequent entangled algorithms pushed well past $\frac{1}{2}$ for \emph{uniformly symmetric} subclasses: Quantum Max-Cut advanced through $0.531$ \cite{AnshuGossetMorenz2020}, $0.562$ \cite{Lee2022}, $0.582$ \cite{King2023}, $0.584$ ($0.595$ triangle-free) \cite{LeeParekh2024}, $0.6113$ \cite{ALMPS2025}, $0.6138$ on triangle-free graphs \cite{GSS2025}, and $0.6215$ via matching-free commuting Pauli circuits \cite{Eriksson2026QMC}, while the untwisted EPR Hamiltonian reached $0.8090$ \cite{ALMPS2025,Eriksson2026Blossom}. Yet for general strictly quadratic Max-2-LH---where $M_e$ varies arbitrarily from edge to edge---no polynomial-time algorithm had beaten $\frac{1}{2} = 0.5000$.
+For Max-2-LH, building on earlier constant-factor and product-state relaxations for 2-local Hamiltonians \cite{GharibianParekh2019,ParekhThompson2021}, Parekh and Thompson \cite{ParekhThompson2023} established a classical polynomial-time $\frac{1}{2}$-approximation via the level-2 quantum Lasserre SDP and proved that $\frac{1}{2}$ is unconditionally optimal among all product states (already tight on a single singlet edge $K_2$). Subsequent entangled algorithms pushed well past $\frac{1}{2}$ for \emph{uniformly symmetric} subclasses: Quantum Max-Cut advanced through $0.531$ \cite{AnshuGossetMorenz2020}, $0.562$ \cite{Lee2022}, $0.582$ \cite{King2023}, $0.584$ ($0.595$ triangle-free) \cite{LeeParekh2024}, $0.6113$ \cite{ALMPS2025}, and $0.6138$ on triangle-free graphs \cite{GSS2025} (see also the working paper \cite{Eriksson2026QMC}), while the untwisted EPR Hamiltonian reached $0.8090$ \cite{ALMPS2025} (cf.~\cite{Eriksson2026Blossom}). To our knowledge, however, for general strictly quadratic positive-term Max-2-LH---where $M_e$ varies arbitrarily across edges without global $\SO(3)$ symmetry---no polynomial-time entangled approximation algorithm exceeding $\frac{1}{2}$ has previously been established.
 
 \paragraph{Why general Max-2-LH resisted entangled rounding.}
 Three structural barriers blocked direct extension of Quantum Max-Cut rounding to general Max-2-LH:
@@ -139,7 +139,7 @@ with strictly positive elementary kernel $K(p) = \frac{-(1+p)\ln p - 2(1-p)}{2\p
 \item \emph{(Exact Closed-Form Weight-Gap Bound.)} For every $\sigma \in [0,1]^3$,
 \begin{equation}
 \label{eq:weight-gap}
-W_1(\sigma) - W_2(\sigma) \;\le\; \frac{5}{\pi} - \frac{\pi}{2} + \frac{\sqrt{6}}{3888\pi} \;<\; \frac{21}{1000},
+W_1(\sigma) - W_2(\sigma) \;\le\; \frac{5}{\pi} - \frac{\pi}{2} + \frac{\sqrt{6}}{2592\pi} \;<\; \frac{211}{10000},
 \end{equation}
 with exact boundary values $W_1(1,0,1) = \frac{1}{\pi}$, $W_2(1,0,1) = \frac{\pi}{2}-\frac{4}{\pi}$, and $W_1(1,0,1)-W_2(1,0,1) = \frac{5}{\pi}-\frac{\pi}{2} \approx 0.0207531$.
 \item \emph{(Exact Entangled-Regime Isotropic Optimality.)} For every $s \in [-1, -\frac{1}{3}]$ and every contraction $C$ with $\|C\|_{\op} \le 1$ and $\Tr(C) = 3s$,
@@ -148,7 +148,7 @@ with exact boundary values $W_1(1,0,1) = \frac{1}{\pi}$, $W_2(1,0,1) = \frac{\pi
 \E[-\hat{u}_1 \cdot \hat{u}_2] \;\ge\; -M_3(s) := (-s)\,\frac{8}{3\pi}\,{}_2F_1\!\left(\tfrac{1}{2}, \tfrac{1}{2}; \tfrac{5}{2}; s^2\right),
 \end{equation}
 with equality at $C = s I_3$. On $s \in (-\frac{1}{3}, \frac{1}{3}]$, $\E[-\hat{u}_1\cdot\hat{u}_2] \ge \Phi_{\mathrm{cert}}(s)$ explicitly defined in \eqref{eq:phi-cert}.
-\item \emph{(Sharp Phase Transition at $s=0$.)} Isotropic optimality strictly fails above $s_* \approx -0.181$: at $s=0$, the diagonal contraction $C = \mathrm{diag}(1, -\frac{1}{2}, -\frac{1}{2})$ satisfies $\E[-\hat{u}_1\cdot\hat{u}_2] < -\frac{1}{70} < 0 = -M_3(0)$.
+\item \emph{(Breakdown of Isotropic Optimality at $s=0$.)} Isotropic optimality does not extend to all $s \in [-1, \frac{1}{3}]$: at $s=0$, the diagonal contraction $C = \mathrm{diag}(1, -\frac{1}{2}, -\frac{1}{2})$ satisfies $\E[-\hat{u}_1\cdot\hat{u}_2] < -\frac{1}{70} < 0 = -M_3(0)$ (numerical optimization places the transition near $s_* \approx -0.181$).
 \item \emph{(Single-Axis Contraction Bound for Rank-2 Layers.)} For any unit vectors $\vec{n}_1, \vec{n}_2 \in S^2$ with $m := \vec{n}_1^\top C \vec{n}_2 \in [-1, 1]$ and $W_0 := \frac{8}{9\pi}$,
 \begin{align}
 \label{eq:single-axis}
@@ -251,14 +251,14 @@ For every level-2 quantum Lasserre pseudo-expectation $\tilde{\E}$ (and every $n
 \begin{proof}
 (a) Since $\sum_{k=1}^4 P(R_{e,k}) = I_4$ holds identically in the degree-2 Pauli algebra (Lean \texttt{bell4\_completeness}), $\sum_{k=1}^4 \SDP_{e,k} = 1$ with $\SDP_{e,k} \ge 0$, so at most one index can exceed $\frac{1}{2}$ (Lean \texttt{simple\_support\_at\_most\_one}).
 
-(b) Fix vertex $i$. By (a), the active terms $\{ (e,k) : e \ni i,\, z_{e,k} > 0 \}$ contain at most one term $\alpha(j)$ per neighbor $j \in N(i)$, forming a simple star centered at $i$. For each neighbor $j$, pick $U_j \in \SU(2)$ implementing $R_{\alpha(j)} \in \SO(3)$ on leaf $j$. Since the leaves are pairwise distinct qubits, $\bigotimes_{j \in N(i)} U_j$ conjugates every active star term $P(R_{\alpha(j)})$ simultaneously to the standard QMC singlet projector $P(I_3)$, preserving the level-2 Lasserre moment matrix. QMC star monogamy \cite{ParekhThompson2023,LeeParekh2024} therefore applies verbatim, yielding $\sum_{e\ni i}\sum_{k=1}^4 z_{e,k} \le 1$.
+(b) Fix vertex $i$. By (a), the active terms $\{ (e,k) : e \ni i,\, z_{e,k} > 0 \}$ contain at most one term $\alpha(j)$ per neighbor $j \in N(i)$, forming a simple star $K_{1,m}$ ($m \le \deg(i)$) centered at $i$. For each active leaf $j$, pick $U_j \in \SU(2)$ implementing $R_{\alpha(j)} \in \SO(3)$ on qubit $j$. Since the leaves are pairwise distinct qubits, $\bigotimes_{j} U_j$ conjugates every active star term $P(R_{\alpha(j)})$ simultaneously to the standard QMC singlet projector $P(I_3)$ on $(i,j)$, preserving the degree-2 Pauli moment matrix. For any star of arbitrary degree $m \ge 1$, the level-2 Lasserre relaxation enforces the exact QMC star monogamy inequality $\sum_{j=1}^m \max(0,\, 2\tilde{\E}[P(I_3)_{ij}] - 1) \le 1$ (equivalently $\sum_{j \in S} \tilde{\E}[P(I_3)_{ij}] \le \frac{|S|+1}{2}$ for every leaf subset $S$, proved via a degree-2 sum-of-squares decomposition of $\frac{|S|+1}{2} I - \sum_{j\in S} P(I_3)_{ij}$ in \cite{ParekhThompson2023,LeeParekh2024}). Applying this inequality to the conjugated active star yields $\sum_{e\ni i}\sum_{k=1}^4 z_{e,k} \le 1$.
 \end{proof}
 
 By Edmonds' matching polytope theorem \cite{Edmonds1965}, any vector $z \ge 0$ on a simple graph obeying $\sum_{e \ni i} z_e \le 1$ satisfies $\frac{2}{3} z \in \mathcal{M}(G)$ on all graphs, $\frac{4}{5} z \in \mathcal{M}(G)$ on triangle-free graphs (for every odd $|S| \ge 5$, $\sum_{e\in E(S)} \frac{4}{5} z_e \le \frac{4}{5}\frac{|S|}{2} \le \frac{|S|-1}{2}$), and $z \in \mathcal{M}(G)$ on bipartite graphs (Birkhoff--von Neumann).
 
 \subsection{Self-Contained Qubit Proof of the Edmonds--Blossom Law and \texorpdfstring{$K_3$}{K3} Holonomy Sharpness}
 
-To attain $d = 1$ on all graphs, we invoke the Edmonds--Blossom Matching Polytope Law established for all local dimensions $d \ge 2$ in \cite{Eriksson2026Blossom}. For complete self-containedness, we include a concise qubit ($d=2$) proof directly for our $\SO(3)$-twisted projectors.
+To attain $d = 1$ on all graphs, we use the qubit ($d=2$) Edmonds--Blossom Matching Polytope Law (generalized to arbitrary local dimension $d \ge 2$ in the companion working paper \cite{Eriksson2026Blossom}). To keep the present manuscript completely self-contained without relying on unrefereed preprints, we provide a full, direct proof for $\SO(3)$-twisted qubit Bell Hamiltonians below.
 
 \begin{theorem}[Qubit Edmonds--Blossom Matching Polytope Law; cf.~\cite{Eriksson2026Blossom}]
 \label{thm:blossom-law}
@@ -369,11 +369,11 @@ W_2(1,0,1) = \frac{2}{\pi}\int_0^1\!\left(-\frac{1+x^2}{1-x^2}\ln x - 1\right)dx
 \]
 while $W_1(1,0,1) = \frac{8}{\pi}\sum_{m=0}^\infty \frac{m+1}{(2m+1)^2(2m+3)^2}$ telescopes via $\frac{8(m+1)}{(2m+1)^2(2m+3)^2} = \frac{1}{(2m+1)^2} - \frac{1}{(2m+3)^2}$ to $\frac{1}{\pi}$. Hence $\Delta(0) := W_1(1,0,1) - W_2(1,0,1) = \frac{5}{\pi} - \frac{\pi}{2} \approx 0.020753104$.
 
-Differentiating $\varphi_p(y) := \frac{1-y}{(1-py)^{3/2}}$ gives $\varphi_p'(y) = \frac{\frac{3}{2}p - 1 - \frac{1}{2}py}{(1-py)^{5/2}}$. For $0 < p \le \frac{2}{3}$, $\varphi_p(y) \le \varphi_p(0) = 1$; for $\frac{2}{3} < p < 1$, the unique maximum occurs at $y^* = 3 - \frac{2}{p} \in (0,1)$, where $\varphi_p(y^*) = \frac{2}{3\sqrt{3}\,p\sqrt{1-p}}$. From \eqref{eq:K-series} and $\frac{m-2}{m(m-1)} \le \frac{1}{6}$ ($m \ge 3$), $K(1-q) \le \frac{q^3}{12\pi(1-q)^{3/2}}$. On $q = 1-p \in [0,\frac{1}{3}]$, $\frac{2}{3\sqrt{3}\sqrt{q}} - (1-q) \ge 0$ and $(1-q)^{-3/2} \le (3/2)^{3/2}$, so
+Differentiating $\varphi_p(y) := \frac{1-y}{(1-py)^{3/2}}$ gives $\varphi_p'(y) = \frac{\frac{3}{2}p - 1 - \frac{1}{2}py}{(1-py)^{5/2}}$. For $0 < p \le \frac{2}{3}$, $\varphi_p(y) \le \varphi_p(0) = 1$; for $\frac{2}{3} < p < 1$, the unique maximum occurs at $y^* = 3 - \frac{2}{p} \in (0,1)$, where $\varphi_p(y^*) = \frac{2}{3\sqrt{3}\,p\sqrt{1-p}}$. From \eqref{eq:K-series} and $\frac{m-2}{m(m-1)} \le \frac{1}{6}$ ($m \ge 3$), $K(1-q) \le \frac{q^3}{12\pi(1-q)^{3/2}}$. On $q = 1-p \in [0,\frac{1}{3}]$, $\frac{2}{3\sqrt{3}\sqrt{q}} - (1-q) \ge 0$ and $(1-q)^{-3/2} \le (3/2)^{3/2} = \frac{3\sqrt{6}}{4}$. Integrating $\int_0^{1/3} q\bigl(\frac{2}{3\sqrt{3}\sqrt{q}} - 1 + q\bigr)\,dq = \frac{4}{81} - \frac{1}{18} + \frac{1}{81} = \frac{1}{162}$ yields
 \[
-W_1(\sigma) - W_2(\sigma) \;\le\; \Delta(0) + \frac{(3/2)^{3/2}}{12\pi}\int_0^{1/3} q\!\left(\frac{2}{3\sqrt{3}\sqrt{q}} - 1 + q\right)dq = \frac{5}{\pi} - \frac{\pi}{2} + \frac{\sqrt{6}}{3888\pi} < \frac{21}{1000},
+W_1(\sigma) - W_2(\sigma) \;\le\; \Delta(0) + \frac{3\sqrt{6}/4}{12\pi}\cdot\frac{1}{162} = \frac{5}{\pi} - \frac{\pi}{2} + \frac{\sqrt{6}}{2592\pi} \approx 0.02105391 < \frac{211}{10000},
 \]
-certified in exact $\Q$ (Certificate~\texttt{C00} and Lean \texttt{weight\_gap\_under\_21\_1000}).
+certified in exact $\Q$ (Certificate~\texttt{C00} and Lean \texttt{weight\_gap\_under\_211\_10000}).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:contraction}(c), (d), and (e)]
@@ -385,29 +385,28 @@ For (c), classify the signs of $(c_1, c_2, c_3) \in [-1,1]^3$ with $\sum_{k=1}^3
 \]
 For every fixed $p \in (0,1)$, both $x \mapsto \frac{x}{1-px^2}$ and $x \mapsto -\frac{1}{2}\ln(1-px^2)$ are strictly convex on $[0,1)$. Applying Jensen to the sum and exponentiated Jensen (AM--GM) to the product, then multiplying the two positive inequalities, yields pointwise $\bigl(\sum_k \frac{x_k}{1-px_k^2}\bigr)\prod_j (1-px_j^2)^{-1/2} \ge \frac{3a}{(1-pa^2)^{5/2}}$. Integrating against $K(p) > 0$ gives $\E[-\hat{u}_1\cdot\hat{u}_2] \ge 3a\,W_1(a,a,a) = -M_3(s)$.
 
-\emph{Case 1 ($c_1 > 0$, $x_2 := -c_2 \ge 0$, $x_3 := -c_3 \ge 0$).} Then $x_2 + x_3 = c_1 - 3s \le 2$, so $c_1 \le \min(1, 2+3s)$; Case~1 is empty for $s \in [-1, -\frac{2}{3}]$. Setting $a := \frac{c_1-3s}{2}$ and $\overline{W}_{23} := \frac{x_2 W_2(\sigma) + x_3 W_3(\sigma)}{x_2 + x_3}$, the same 2-variable Jensen + AM--GM argument gives $\overline{W}_{23} \ge W_2(0,a,a)$, while \eqref{eq:weight-gap} gives $W_1(\sigma) - \overline{W}_{23} \le \frac{21}{1000}$. Hence
+\emph{Case 1 ($c_1 > 0$, $x_2 := -c_2 \ge 0$, $x_3 := -c_3 \ge 0$).} Then $x_2 + x_3 = c_1 - 3s \le 2$, so $c_1 \le \min(1, 2+3s)$; Case~1 is empty for $s \in [-1, -\frac{2}{3}]$. Setting $a := \frac{c_1-3s}{2}$ and $\overline{W}_{23} := \frac{x_2 W_2(\sigma) + x_3 W_3(\sigma)}{x_2 + x_3}$, the same 2-variable Jensen + AM--GM argument gives $\overline{W}_{23} \ge W_2(0,a,a)$, while \eqref{eq:weight-gap} gives $W_1(\sigma) - \overline{W}_{23} \le \frac{211}{10000}$. Hence
 \[
 \E[-\hat{u}_1\cdot\hat{u}_2] = (-3s)\,\overline{W}_{23} - c_1\bigl(W_1(\sigma) - \overline{W}_{23}\bigr) \;\ge\;
 \begin{cases}
-(-3s)\,W_2(0, a, a) - \frac{21}{1000} c_1, & s \le 0,\\
--s - \frac{21}{1000}, & s > 0.
+(-3s)\,W_2(0, a, a) - \frac{211}{10000} c_1, & s \le 0,\\
+-s - \frac{211}{10000}, & s > 0.
 \end{cases}
 \]
-On $s \in [-\frac{2}{3}, -\frac{1}{3}]$, Certificate~\texttt{C02} ($2{,}711$ exact-$\Q$ 2D boxes) proves that $(-3s)W_2(0,a,a) - \frac{21}{1000}c_1 > -M_3(s)$ everywhere (minimum margin $+1.40\times 10^{-3}$, Figure~\ref{fig:contraction}(b)).
+On $s \in [-\frac{2}{3}, -\frac{1}{3}]$, Certificate~\texttt{C02} ($2{,}756$ exact-$\Q$ 2D boxes) proves that $(-3s)W_2(0,a,a) - \frac{211}{10000}c_1 > -M_3(s)$ everywhere (minimum pointwise margin $+1.30\times 10^{-3}$, Figure~\ref{fig:contraction}(b)).
 
 \emph{Case 2 ($c_1, c_2 > 0$, $x_3 := -c_3 \ge 0$).} Since $c_1 + c_2 = 3s + x_3 \le 3s + 1$, Case~2 is empty on $[-1, -\frac{1}{3}]$. On $(-\frac{1}{3}, \frac{1}{3}]$, $W_0 \le W_k(\sigma) \le \frac{1}{3}$ yields $\E[-\hat{u}_1\cdot\hat{u}_2] \ge (-3s)W_0 - (3s+1)(\frac{1}{3}-W_0) = -s - (\frac{1}{3}-W_0)$.
 
 \emph{Case 3 ($c_1, c_2, c_3 > 0$; $s > 0$).} Since $W_k(\sigma) \le \frac{1}{3}$, $\E[-\hat{u}_1\cdot\hat{u}_2] \ge -s > -s - (\frac{1}{3}-W_0)$.
 
-Combining Cases~0--3 establishes \eqref{eq:iso-opt} on $[-1, -\frac{1}{3}]$ and the certified global lower bound
+Combining Cases~0--3 establishes \eqref{eq:iso-opt} on $[-1, -\frac{1}{3}]$ and the certified global lower bound (writing $\Psi_1(s) := \inf_{c_1\in[0,1]}[(-3s)W_2(0,\tfrac{c_1-3s}{2},\tfrac{c_1-3s}{2}) - \tfrac{211}{10000}c_1]$):
 \begin{equation}
 \label{eq:phi-cert}
 \Phi_{\mathrm{cert}}(s) :=
 \begin{cases}
--M_3(s), & s \in [-1, -\tfrac{1}{3}],\\[3pt]
-\min\!\Bigl(-M_3(s),\; \inf_{c_1\in[0,1]}\bigl[(-3s)W_2(0,\tfrac{c_1-3s}{2},\tfrac{c_1-3s}{2})-\tfrac{21}{1000}c_1\bigr], & \\
-\phantom{\min\!\Bigl(} -s - (\tfrac{1}{3}-W_0)\Bigr), & s \in (-\tfrac{1}{3}, 0],\\[3pt]
--s - (\tfrac{1}{3}-W_0), & s \in (0, \tfrac{1}{3}].
+-M_3(s), & s \in [-1,\, -\tfrac{1}{3}],\\[2pt]
+\min\!\bigl(-M_3(s),\; \Psi_1(s),\; -s - (\tfrac{1}{3}-W_0)\bigr), & s \in (-\tfrac{1}{3},\, 0],\\[2pt]
+-s - (\tfrac{1}{3}-W_0), & s \in (0,\, \tfrac{1}{3}].
 \end{cases}
 \end{equation}
 
@@ -427,7 +426,7 @@ Consequently, $A(m) := 1 + (-m)W_0 - \frac{1+m}{2}(\frac{1}{3}-W_0)$ is affine i
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_contraction_phase_transition.pdf}
-\caption{(a) Exact contraction infimum $\Phi_{\min}(s)$ vs.\ isotropic $-M_3(s)$ and certified lower bound $\Phi_{\mathrm{cert}}(s)$ across $s \in [-1, \frac{1}{3}]$, showing exact isotropic optimality on $[-1, -\frac{1}{3}]$ and the phase transition at $s_* \approx -0.181$. (b) Certified positivity of the Case-1 gap over $-M_3(s)$ on $[-\frac{2}{3}, -\frac{1}{3}]$ ($2{,}711$ exact-$\Q$ boxes, minimum margin $+1.40 \times 10^{-3}$).}
+\caption{(a) Numerically evaluated contraction infimum $\Phi_{\min}(s)$ vs.\ isotropic $-M_3(s)$ and certified lower bound $\Phi_{\mathrm{cert}}(s)$ across $s \in [-1, \frac{1}{3}]$, showing proved isotropic optimality on $[-1, -\frac{1}{3}]$, proved failure at $s=0$ ($< -\frac{1}{70}$), and numerical transition near $s_* \approx -0.181$. (b) Certified positivity of the Case-1 gap over $-M_3(s)$ on $[-\frac{2}{3}, -\frac{1}{3}]$ ($2{,}756$ exact-$\Q$ boxes, minimum pointwise margin $+1.30 \times 10^{-3}$).}
 \label{fig:contraction}
 \end{figure}
 
@@ -531,18 +530,36 @@ Because all four layers simultaneously achieve ratio $\ge \alpha_{\mathrm{target
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig3_max2lh_ratio_curves.pdf}
-\caption{Certified pointwise ratio curves $\Alg(s)/\SDP(s)$ across $s \in [-1, -0.05]$ for all three arbitrary-twist rank-1 theorems (Theorem~\ref{thm:rank1}), shattering Parekh--Thompson's standing $\frac{1}{2}$ record by $+0.0993$ to $+0.1142$.}
+\caption{Certified pointwise ratio curves $\Alg(s)/\SDP(s)$ across $s \in [-1, -0.05]$ for all three arbitrary-twist rank-1 theorems (Theorem~\ref{thm:rank1}), surpassing Parekh--Thompson's standing $\frac{1}{2}$ record by $+0.0993$ to $+0.1142$.}
 \label{fig:ratios}
 \end{figure}
 
 \section{Formal Verification Ledger and Open Problems}
 \label{sec:verification}
 
-Every finite-matrix, exact-algebraic, and rational-interval step in this work is machine-checked without floating-point arithmetic, summarized in Table~\ref{tab:verification}:
+Every finite-matrix, exact-algebraic, and rational-interval step in this work is machine-checked without floating-point arithmetic, summarized in Tables~\ref{tab:bottlenecks} and~\ref{tab:verification}:
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item \textbf{AST-pure zero-float exact-$\Q/\Q[i]$ verifier (\texttt{src/python/verify\_zero\_float.py}):} Self-audited by Python's \texttt{ast} module with $(0,0,0)$ float literals, forbidden imports, and float/complex calls. Generates and verifies $10$ certificates (\texttt{C00}--\texttt{C09}) across $11{,}538$ adaptive exact rational boxes/intervals (manifest SHA-256 \texttt{2ecf3023849c4b71}\allowbreak\texttt{5e74d7efb4200607}\allowbreak\texttt{6ddd788b2dbe12a7}\allowbreak\texttt{61410259cc023ca5}), alongside $14/14$ passing adversarial \texttt{pytest} checks including three hostile tamper-rejection controls.
+\item \textbf{AST-pure zero-float exact-$\Q/\Q[i]$ verifier (\texttt{src/python/verify\_zero\_float.py}):} Self-audited by Python's \texttt{ast} module with $(0,0,0)$ float literals, forbidden imports, and float/complex calls. Generates and verifies $10$ certificates (\texttt{C00}--\texttt{C09}) across $11{,}583$ adaptive exact rational boxes/intervals (manifest SHA-256 \texttt{d512f1d1ebbe6686}\allowbreak\texttt{e4c00578af0db0d1}\allowbreak\texttt{3b28bf79637de1f6}\allowbreak\texttt{11403bfa980c5184}), alongside $14/14$ passing adversarial \texttt{pytest} checks including three hostile tamper-rejection controls.
 \item \textbf{Constructive \texttt{Init}-only Lean~4.36.0 library (\texttt{lean/Max2LhBeyondHalf.lean}):} $42/42$ theorems compiled with \texttt{-DwarningAsError=true} and audited via \texttt{\#print axioms} (\texttt{lean/AuditAxioms.lean}) confirming zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Quot.sound}, and zero \texttt{Lean.ofReduceBool} ($37$ theorems depend on no axioms; $5$ universal integer/natural identities depend solely on \texttt{propext}).
 \end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Bottleneck spot-check table for the adaptive exact-$\Q$ certificates \texttt{C05}--\texttt{C09}: worst-case SDP trace $s_{\min}$, $-M_3(s_{\min})$, matching probability $p_e$, pointwise lower bound $\Alg(s_{\min})/\SDP(s_{\min})$, and certified rational floor $\alpha_{\mathrm{cert}}$.}
+\label{tab:bottlenecks}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Certificate & Worst $s_{\min}$ & $-M_3(s_{\min})$ & $p_e = d z(s_{\min})$ & Pointwise $\Alg/\SDP$ & Certified $\alpha_{\mathrm{cert}}$ \\
+\midrule
+\texttt{C05} (Thm.~\ref{thm:rank1}(a), $d=\frac{2}{3}$) & $-0.498$ & $0.4341$ & $0.1647$ & $0.59940$ & $\frac{5993}{10000} = 0.5993$ \\
+\texttt{C06} (Thm.~\ref{thm:rank1}(b), $d=\frac{4}{5}$) & $-0.454$ & $0.3937$ & $0.1448$ & $0.60671$ & $\frac{6067}{10000} = 0.6067$ \\
+\texttt{C07} (Thm.~\ref{thm:rank1}(c), $d=1$) & $-0.419$ & $0.3622$ & $0.1285$ & $0.61428$ & $\frac{3071}{5000} = 0.6142$ \\
+\texttt{C08} (Thm.~\ref{thm:arbitrary-rank}(a), $d=\frac{2}{3}$) & $-0.447$ & $0.3873$ & $0.1137$ & $0.58465$ & $\frac{2923}{5000} = 0.5846$ \\
+\texttt{C09} (Thm.~\ref{thm:arbitrary-rank}(b), $d=1$) & $-0.494$ & $0.4304$ & $0.2410$ & $0.60578$ & $\frac{1211}{2000} = 0.6055$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[t]
 \centering
@@ -554,9 +571,9 @@ Every finite-matrix, exact-algebraic, and rational-interval step in this work is
 \toprule
 ID & Claim Certified & Count & Status & Lean~4.36.0 Companion \\
 \midrule
-\texttt{C00} & Machin $\pi$ ($<10^{-30}$), $\sqrt{6}$, $D_{\mathrm{ub}} < \frac{21}{1000}$ & exact $\Q$ & PASS & \texttt{weight\_gap\_under\_21\_1000} \\
-\texttt{C01} & Phase transition at $s=0$: $\E[-\hat{u}_1\cdot\hat{u}_2] < -\frac{1}{70}$ & 55 terms & PASS & \texttt{schwinger\_moment\_numerator} \\
-\texttt{C02} & Case-1 domination on $s \in [-1, -\frac{1}{3}]$ & 2,711 boxes & PASS & \texttt{kernel\_coeff\_pos} \\
+\texttt{C00} & Machin $\pi$ ($<10^{-30}$), $\sqrt{6}$, $D_{\mathrm{ub}} < \frac{211}{10000}$ & exact $\Q$ & PASS & \texttt{weight\_gap\_under\_211\_10000} \\
+\texttt{C01} & Breakdown at $s=0$: $\E[-\hat{u}_1\cdot\hat{u}_2] < -\frac{1}{70}$ & 55 terms & PASS & \texttt{schwinger\_moment\_numerator} \\
+\texttt{C02} & Case-1 domination on $s \in [-1, -\frac{1}{3}]$ & 2,756 boxes & PASS & \texttt{kernel\_coeff\_pos} \\
 \texttt{C03} & Primal $\rho^*_R$ in $\Q[i]$ (3 twists $\times$ 2 branches) & 6 mats. & PASS & \texttt{rhoB1\_psd}--\texttt{bell4\_tw\_matches\_so3} \\
 \texttt{C04} & 4-Bell completeness \& $K_3$ holonomy ($\frac{3}{2}$ vs.\ $2$) & $4{\times}4, 8{\times}8$ & PASS & \texttt{bell4\_completeness}, \texttt{twisted\_k3\_minpoly} \\
 \texttt{C05} & Thm.~\ref{thm:rank1}(a): Pure L2 general $\ge \frac{5993}{10000}$ & 927 ints. & PASS & \texttt{pythagorean\_general}, \texttt{frechet\_...} \\

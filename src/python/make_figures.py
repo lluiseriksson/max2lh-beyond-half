@@ -84,7 +84,7 @@ def phi_min_exact(s):
 
 
 def phi_cert_lb(s):
-    D_CERT = 0.021
+    D_CERT = 0.0211
     W0 = 8.0 / (9.0 * np.pi)
     if s <= -1.0 / 3.0:
         return neg_M3(s)
@@ -130,7 +130,7 @@ def make_fig1(fig_dir: pathlib.Path):
     # Panel (b): Case-1 domination margin on s in [-2/3, -1/3]
     s_dom = np.linspace(-2.0 / 3.0 + 1e-4, -1.0 / 3.0, 120)
     min_margins = []
-    D_CERT = 0.021
+    D_CERT = 0.0211
     for s in s_dom:
         c1_hi = min(1.0, 2.0 + 3.0 * s)
         m3 = neg_M3(s)
@@ -138,11 +138,11 @@ def make_fig1(fig_dir: pathlib.Path):
         vals = [(-3.0 * s) * W2_0aa(0.5 * (c1 - 3.0 * s)) - c1 * D_CERT - m3 for c1 in c1_grid]
         min_margins.append(min(vals))
     ax2.plot(s_dom, np.array(min_margins) * 1e3, color="#2ca02c", lw=2.2,
-             label=r"$\min_{c_1 \in [0, 2+3s]} [(-3s)W_2(0,a,a) - \frac{21}{1000}c_1 - (-M_3(s))]$")
+             label=r"$\min_{c_1 \in [0, 2+3s]} [(-3s)W_2(0,a,a) - \frac{211}{10000}c_1 - (-M_3(s))]$")
     ax2.axhline(0.0, color="#333333", lw=1.0, ls="--")
     ax2.fill_between(s_dom, 0.0, np.array(min_margins) * 1e3, color="#2ca02c", alpha=0.18)
     ax2.scatter([-1.0 / 3.0], [min_margins[-1] * 1e3], color="#1b6e1b", s=36, zorder=6)
-    ax2.annotate(r"Min margin $+1.40 \times 10^{-3}$" + "\n" + r"(2,711 exact-$\mathbb{Q}$ boxes)",
+    ax2.annotate(r"Min margin $+1.30 \times 10^{-3}$" + "\n" + r"(exact-$\mathbb{Q}$ boxes)",
                  xy=(-1.0 / 3.0, min_margins[-1] * 1e3), xytext=(-0.56, 6.0),
                  arrowprops=dict(arrowstyle="->", color="#1b6e1b", lw=0.9), fontsize=8.5, color="#1b6e1b")
     ax2.set_xlabel(r"Normalized trace $s \in [-\frac{2}{3}, -\frac{1}{3}]$")
@@ -267,11 +267,11 @@ def make_fig3(fig_dir: pathlib.Path):
     y_eb = curve(1.0, 24 / 25, 7 / 25, 119 / 1000)
 
     ax.plot(s_vals, y_eb, color="#d62728", lw=2.3,
-            label=r"Thm. 4: Lasserre-2 + Edmonds–Blossom / Bipartite ($d=1$, $(7,24,25)$) $\geq \frac{3071}{5000} = 0.6142$")
+            label=r"Thm. 1.3(c): Lasserre-2 + Edmonds–Blossom / Bipartite ($d=1$, $(7,24,25)$) $\geq \frac{3071}{5000} = 0.6142$")
     ax.plot(s_vals, y_tf, color="#ff7f0e", lw=2.1,
-            label=r"Thm. 3(b): Pure Lasserre-2 Triangle-Free ($d=\frac{4}{5}$, $(5,12,13)$) $\geq \frac{6067}{10000} = 0.6067$")
+            label=r"Thm. 1.3(b): Pure Lasserre-2 Triangle-Free ($d=\frac{4}{5}$, $(5,12,13)$) $\geq \frac{6067}{10000} = 0.6067$")
     ax.plot(s_vals, y_gen, color="#1f77b4", lw=2.1,
-            label=r"Thm. 3(a): Pure Lasserre-2 General ($d=\frac{2}{3}$, $(8,15,17)$) $\geq \frac{5993}{10000} = 0.5993$")
+            label=r"Thm. 1.3(a): Pure Lasserre-2 General ($d=\frac{2}{3}$, $(8,15,17)$) $\geq \frac{5993}{10000} = 0.5993$")
 
     ax.axhline(0.500, color="#222222", lw=1.6, ls="--",
                label=r"Standing Max-2-LH record: Parekh–Thompson (2023) $\frac{1}{2} = 0.5000$ (product-state optimal)")

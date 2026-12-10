@@ -522,16 +522,16 @@ theorem frechet_unmatched_restoration_exact (c : Int) (eIn iIn jIn : Bool)
     subst hi; subst hj
     simp
 
-/-- Exact rational verification of the weight-gap bound D_ub < 21/1000 from verified rational
-    brackets pi in [31415926535/10^10, 31415926536/10^10] and sqrt(6) <= 24494897428/10^10. -/
-theorem weight_gap_under_21_1000 :
+/-- Exact rational verification of the corrected weight-gap bound D_ub < 211/10000
+    from verified rational brackets pi >= 31415926535/10^10 and sqrt(6) <= 24494897428/10^10:
+      5/piLo - piLo/2 + s6Hi/(2592*piLo) < 211/10000. -/
+theorem weight_gap_under_211_10000 :
     let piLo : Int := 31415926535
     let s6Hi : Int := 24494897428
     let scale : Int := 10000000000
-    -- 5/piLo - piLo/2 + s6Hi/(3888*piLo) < 21/1000
-    -- Multiply by 2 * 3888 * 1000 * scale * piLo (> 0):
-    (5 * 2 * 3888 * scale * scale - piLo * piLo * 3888 + 2 * s6Hi * scale) * 1000
-    < 21 * 2 * 3888 * scale * piLo := by decide
+    -- Multiply by 2 * 2592 * 10000 * scale * piLo (> 0):
+    (5 * 2 * 2592 * scale * scale - piLo * piLo * 2592 + 2 * s6Hi * scale) * 10000
+    < 211 * 2 * 2592 * scale * piLo := by decide
 
 theorem sqrt6_upper_valid :
     (24494897428 : Int) * 24494897428 ≥ 6 * 10000000000 * 10000000000 := by decide

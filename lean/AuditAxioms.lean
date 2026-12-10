@@ -38,7 +38,7 @@ import Max2LhBeyondHalf
 #print axioms Max2LhBeyondHalf.global_linear_tangent_sq_identity
 #print axioms Max2LhBeyondHalf.global_linear_tangent_nonneg
 #print axioms Max2LhBeyondHalf.frechet_unmatched_restoration_exact
-#print axioms Max2LhBeyondHalf.weight_gap_under_21_1000
+#print axioms Max2LhBeyondHalf.weight_gap_under_211_10000
 #print axioms Max2LhBeyondHalf.sqrt6_upper_valid
 #print axioms Max2LhBeyondHalf.certified_ratio_hierarchy
 #print axioms Max2LhBeyondHalf.affine_zero_to_third_endpoint

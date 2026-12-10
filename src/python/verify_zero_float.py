@@ -191,12 +191,12 @@ def w2_0aa_lb(a: Fraction, n_terms: int = 45) -> Fraction:
 def verify_c00_weight_gap() -> dict:
     """
     Prove in pure exact-Q:
-      D_ub := 5/pi - pi/2 + sqrt(6)/(3888*pi) < 21/1000.
+      D_ub := 5/pi - pi/2 + sqrt(6)/(2592*pi) < 211/10000.
     Also certify W_0 = 8/(9*pi) bracket and 1/3 - W_0 upper bound.
     """
-    d_ub_hi = Fraction(5, 1) / PI_LO - PI_LO / 2 + SQRT6_HI / (3888 * PI_LO)
-    d_ub_lo = Fraction(5, 1) / PI_HI - PI_HI / 2 + SQRT6_LO / (3888 * PI_HI)
-    d_cert = Fraction(21, 1000)
+    d_ub_hi = Fraction(5, 1) / PI_LO - PI_LO / 2 + SQRT6_HI / (2592 * PI_LO)
+    d_ub_lo = Fraction(5, 1) / PI_HI - PI_HI / 2 + SQRT6_LO / (2592 * PI_HI)
+    d_cert = Fraction(211, 10000)
     assert d_ub_hi < d_cert, f"D_ub failed: {d_ub_hi} >= {d_cert}"
 
     w0_lo = Fraction(8, 9) / PI_HI
@@ -208,7 +208,7 @@ def verify_c00_weight_gap() -> dict:
         "pi_width_lt_1e-30": (PI_HI - PI_LO) < Fraction(1, 10**30),
         "D_ub_lo_approx": f"{int(d_ub_lo * 10**10)}e-10",
         "D_ub_hi_approx": f"{int(d_ub_hi * 10**10)}e-10",
-        "D_cert": "21/1000",
+        "D_cert": "211/10000",
         "strict_margin_num_den": [int((d_cert - d_ub_hi).numerator > 0), True],
         "W0_lo_approx": f"{int(w0_lo * 10**10)}e-10",
         "third_minus_W0_ub_approx": f"{int(gap_w0_ub * 10**10)}e-10",
@@ -284,7 +284,7 @@ def verify_c02_case1_domination() -> dict:
     Check: -3s/2 > |s| (by factor 3/2), so W_2(0, 3|s|/2, 3|s|/2) > W(|s|, |s|, |s|)!
     Let's verify this by adaptive 2D rational box subdivision over s in [-2/3, -1/3], c_1 in [0, 2+3s]!
     """
-    d_cert = Fraction(21, 1000)
+    d_cert = Fraction(211, 10000)
     boxes_checked = 0
     min_margin = Fraction(10, 1)
 
@@ -759,7 +759,7 @@ def phi_interval_lb(s_lo: Fraction, s_hi: Fraction) -> Fraction:
           Wait: note (-3s)*W0 - (3s+1)*(1/3 - W0) = -s - (1/3 - W0), which is strictly less than -s - 21/1000
           since 1/3 - W0 ~ 0.0504 > 0.021! So -s_hi - (1/3 - W0_lo) bounds ALL cases on [0, 1/3]!
     """
-    d_cert = Fraction(21, 1000)
+    d_cert = Fraction(211, 10000)
     w0_lo = Fraction(8, 9) / PI_HI
     if s_hi <= Fraction(-1, 3):
         return neg_m3_lb(-s_hi, n_terms=55)

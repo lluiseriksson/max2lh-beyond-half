@@ -1,9 +1,9 @@
 {
   "name": "C00_weight_gap_bound",
   "pi_width_lt_1e-30": true,
-  "D_ub_lo_approx": "209536434e-10",
-  "D_ub_hi_approx": "209536434e-10",
-  "D_cert": "21/1000",
+  "D_ub_lo_approx": "210539130e-10",
+  "D_ub_hi_approx": "210539130e-10",
+  "D_cert": "211/10000",
   "strict_margin_num_den": [
     1,
     true
