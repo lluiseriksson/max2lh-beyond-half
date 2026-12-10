@@ -1,0 +1,9 @@
+{
+  "name": "C01_phase_transition_s0",
+  "contraction": "diag(1, -1/2, -1/2)",
+  "series_terms": 55,
+  "W1_minus_W2_lb_approx": "147934469e-10",
+  "certified_upper_bound_E_neg_dot": "-1/70",
+  "beats_minus_1_over_70": true,
+  "status": "PASS"
+}

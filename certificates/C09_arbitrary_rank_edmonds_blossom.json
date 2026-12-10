@@ -1,0 +1,11 @@
+{
+  "name": "C09_arbitrary_rank_edmonds_blossom",
+  "d_max": "1/1",
+  "q_bell": "1/4",
+  "certified_alpha": "1211/2000",
+  "layer2_ratio_lb_approx": "6061032953e-10",
+  "layer3_ratio_lb_approx": "7936032953e-10",
+  "layer1_intervals_certified": 670,
+  "max_depth": 10,
+  "status": "PASS"
+}

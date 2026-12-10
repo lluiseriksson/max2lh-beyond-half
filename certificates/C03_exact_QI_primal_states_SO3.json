@@ -1,0 +1,15 @@
+{
+  "name": "C03_exact_QI_primal_states_SO3",
+  "pythagorean_c": "24/25",
+  "twists_verified": [
+    "QMC_I2",
+    "EPR_iY",
+    "SO3_rational_13"
+  ],
+  "branches_verified": [
+    "branch1_rank2",
+    "branch2_pure"
+  ],
+  "total_matrix_checks": 6,
+  "status": "PASS"
+}

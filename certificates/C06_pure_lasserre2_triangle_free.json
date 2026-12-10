@@ -1,0 +1,17 @@
+{
+  "name": "C06_pure_lasserre2_triangle_free",
+  "d_max": "4/5",
+  "pythagorean_triple": [
+    5,
+    12,
+    13
+  ],
+  "c": "12/13",
+  "r": "5/13",
+  "w0": "59/500",
+  "certified_alpha": "6067/10000",
+  "intervals_certified": 3296,
+  "max_depth": 16,
+  "min_margin_approx": "1e-10",
+  "status": "PASS"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "C04_k3_holonomy_and_4bell_completeness",
+  "bell_completeness_verified": true,
+  "bell_orthogonality_verified": true,
+  "qmc_k3_exact_spectrum": "{0 (x4), 3/2 (x4)}",
+  "twisted_so3_k3_exact_spectrum": "{0 (x2), 1/2 (x4), 2 (x2)}",
+  "status": "PASS"
+}

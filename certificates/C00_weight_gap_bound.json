@@ -1,0 +1,14 @@
+{
+  "name": "C00_weight_gap_bound",
+  "pi_width_lt_1e-30": true,
+  "D_ub_lo_approx": "209536434e-10",
+  "D_ub_hi_approx": "209536434e-10",
+  "D_cert": "21/1000",
+  "strict_margin_num_den": [
+    1,
+    true
+  ],
+  "W0_lo_approx": "2829421210e-10",
+  "third_minus_W0_ub_approx": "503912122e-10",
+  "status": "PASS"
+}

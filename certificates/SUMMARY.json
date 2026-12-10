@@ -1,0 +1,138 @@
+{
+  "ast_audit": {
+    "float_literals": 0,
+    "forbidden_imports": 0,
+    "forbidden_calls": 0,
+    "status": "PASS"
+  },
+  "certificates": [
+    {
+      "name": "C00_weight_gap_bound",
+      "pi_width_lt_1e-30": true,
+      "D_ub_lo_approx": "209536434e-10",
+      "D_ub_hi_approx": "209536434e-10",
+      "D_cert": "21/1000",
+      "strict_margin_num_den": [
+        1,
+        true
+      ],
+      "W0_lo_approx": "2829421210e-10",
+      "third_minus_W0_ub_approx": "503912122e-10",
+      "status": "PASS"
+    },
+    {
+      "name": "C01_phase_transition_s0",
+      "contraction": "diag(1, -1/2, -1/2)",
+      "series_terms": 55,
+      "W1_minus_W2_lb_approx": "147934469e-10",
+      "certified_upper_bound_E_neg_dot": "-1/70",
+      "beats_minus_1_over_70": true,
+      "status": "PASS"
+    },
+    {
+      "name": "C02_case1_domination_entangled_regime",
+      "domain": "s in [-1, -1/3], c1 in [0, min(1, 2+3s)]",
+      "boxes_certified": 2711,
+      "max_depth": 8,
+      "min_margin_approx": "4026e-10",
+      "status": "PASS"
+    },
+    {
+      "name": "C03_exact_QI_primal_states_SO3",
+      "pythagorean_c": "24/25",
+      "twists_verified": [
+        "QMC_I2",
+        "EPR_iY",
+        "SO3_rational_13"
+      ],
+      "branches_verified": [
+        "branch1_rank2",
+        "branch2_pure"
+      ],
+      "total_matrix_checks": 6,
+      "status": "PASS"
+    },
+    {
+      "name": "C04_k3_holonomy_and_4bell_completeness",
+      "bell_completeness_verified": true,
+      "bell_orthogonality_verified": true,
+      "qmc_k3_exact_spectrum": "{0 (x4), 3/2 (x4)}",
+      "twisted_so3_k3_exact_spectrum": "{0 (x2), 1/2 (x4), 2 (x2)}",
+      "status": "PASS"
+    },
+    {
+      "name": "C05_pure_lasserre2_general",
+      "d_max": "2/3",
+      "pythagorean_triple": [
+        8,
+        15,
+        17
+      ],
+      "c": "15/17",
+      "r": "8/17",
+      "w0": "13/125",
+      "certified_alpha": "5993/10000",
+      "intervals_certified": 927,
+      "max_depth": 13,
+      "min_margin_approx": "1e-10",
+      "status": "PASS"
+    },
+    {
+      "name": "C06_pure_lasserre2_triangle_free",
+      "d_max": "4/5",
+      "pythagorean_triple": [
+        5,
+        12,
+        13
+      ],
+      "c": "12/13",
+      "r": "5/13",
+      "w0": "59/500",
+      "certified_alpha": "6067/10000",
+      "intervals_certified": 3296,
+      "max_depth": 16,
+      "min_margin_approx": "1e-10",
+      "status": "PASS"
+    },
+    {
+      "name": "C07_edmonds_blossom_general_and_bipartite",
+      "d_max": "1/1",
+      "pythagorean_triple": [
+        7,
+        24,
+        25
+      ],
+      "c": "24/25",
+      "r": "7/25",
+      "w0": "119/1000",
+      "certified_alpha": "3071/5000",
+      "intervals_certified": 1588,
+      "max_depth": 13,
+      "min_margin_approx": "346e-10",
+      "status": "PASS"
+    },
+    {
+      "name": "C08_arbitrary_rank_pure_lasserre2_general",
+      "d_max": "2/3",
+      "q_bell": "2/5",
+      "certified_alpha": "2923/5000",
+      "layer2_ratio_lb_approx": "5848826363e-10",
+      "layer3_ratio_lb_approx": "7848826363e-10",
+      "layer1_intervals_certified": 2346,
+      "max_depth": 13,
+      "status": "PASS"
+    },
+    {
+      "name": "C09_arbitrary_rank_edmonds_blossom",
+      "d_max": "1/1",
+      "q_bell": "1/4",
+      "certified_alpha": "1211/2000",
+      "layer2_ratio_lb_approx": "6061032953e-10",
+      "layer3_ratio_lb_approx": "7936032953e-10",
+      "layer1_intervals_certified": 670,
+      "max_depth": 10,
+      "status": "PASS"
+    }
+  ],
+  "all_passed": true
+}

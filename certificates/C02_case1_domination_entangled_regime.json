@@ -1,0 +1,8 @@
+{
+  "name": "C02_case1_domination_entangled_regime",
+  "domain": "s in [-1, -1/3], c1 in [0, min(1, 2+3s)]",
+  "boxes_certified": 2711,
+  "max_depth": 8,
+  "min_margin_approx": "4026e-10",
+  "status": "PASS"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "C08_arbitrary_rank_pure_lasserre2_general",
+  "d_max": "2/3",
+  "q_bell": "2/5",
+  "certified_alpha": "2923/5000",
+  "layer2_ratio_lb_approx": "5848826363e-10",
+  "layer3_ratio_lb_approx": "7848826363e-10",
+  "layer1_intervals_certified": 2346,
+  "max_depth": 13,
+  "status": "PASS"
+}

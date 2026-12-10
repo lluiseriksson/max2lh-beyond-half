@@ -1,0 +1,17 @@
+{
+  "name": "C05_pure_lasserre2_general",
+  "d_max": "2/3",
+  "pythagorean_triple": [
+    8,
+    15,
+    17
+  ],
+  "c": "15/17",
+  "r": "8/17",
+  "w0": "13/125",
+  "certified_alpha": "5993/10000",
+  "intervals_certified": 927,
+  "max_depth": 13,
+  "min_margin_approx": "1e-10",
+  "status": "PASS"
+}

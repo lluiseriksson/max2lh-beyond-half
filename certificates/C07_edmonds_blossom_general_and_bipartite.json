@@ -1,0 +1,17 @@
+{
+  "name": "C07_edmonds_blossom_general_and_bipartite",
+  "d_max": "1/1",
+  "pythagorean_triple": [
+    7,
+    24,
+    25
+  ],
+  "c": "24/25",
+  "r": "7/25",
+  "w0": "119/1000",
+  "certified_alpha": "3071/5000",
+  "intervals_certified": 1588,
+  "max_depth": 13,
+  "min_margin_approx": "346e-10",
+  "status": "PASS"
+}
